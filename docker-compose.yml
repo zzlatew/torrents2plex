@@ -1,0 +1,24 @@
+services:
+  media-copier:
+    build: .
+    image: media-copier:latest
+    container_name: media-copier
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    network_mode: none
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Sofia
+      - SCAN_INTERVAL=60
+      - MIN_FREE_GB=50
+      - DRY_RUN=true
+    volumes:
+      - /media/sda1-usb-Samsung_PSSD_T7_/Torrents/downloads/complete:/source:ro
+      - /media/sda1-usb-Samsung_PSSD_T7_/Media:/media
+      - /media/sdb1-usb-Samsung_PSSD_T7_/AppData/media-copier:/state
+      - /etc/localtime:/etc/localtime:ro
