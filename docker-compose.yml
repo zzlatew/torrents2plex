@@ -14,9 +14,9 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Europe/Sofia
-      - SCAN_INTERVAL=60
-      - MIN_FREE_GB=50
-      - DRY_RUN=true
+      - SCAN_INTERVAL=${SCAN_INTERVAL:-60}
+      - MIN_FREE_GB=${MIN_FREE_GB:-50}
+      - DRY_RUN=${DRY_RUN:-true}
     volumes:
       - /media/sda1-usb-Samsung_PSSD_T7_/Torrents/downloads/complete:/source:ro
       - /media/sda1-usb-Samsung_PSSD_T7_/Media:/media
